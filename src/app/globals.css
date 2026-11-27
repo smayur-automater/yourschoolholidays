@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --color-brand-50: #eef7f6;
+  --color-brand-100: #d3ebe8;
+  --color-brand-200: #a7d7d1;
+  --color-brand-300: #75bfb6;
+  --color-brand-400: #459d93;
+  --color-brand-500: #0f6e6b;
+  --color-brand-600: #0c5a58;
+  --color-brand-700: #0a4846;
+  --color-brand-800: #083836;
+  --color-brand-900: #062726;
+
+  /* Accent (warmth / energy / CTAs) */
+  --color-accent-50: #fef2ec;
+  --color-accent-100: #fde0d1;
+  --color-accent-200: #fbbea0;
+  --color-accent-300: #f7996e;
+  --color-accent-400: #f37a49;
+  --color-accent-500: #e85d2a;
+  --color-accent-600: #c94a1f;
+  --color-accent-700: #a33a19;
+  --color-accent-800: #7c2d14;
+  --color-accent-900: #552010;
+
+  /* Neutrals (warm ink / warm paper) */
+  --color-ink-50: #f7f6f4;
+  --color-ink-100: #ece9e4;
+  --color-ink-200: #d9d3c9;
+  --color-ink-300: #b8aea0;
+  --color-ink-400: #8b8072;
+  --color-ink-500: #6b6155;
+  --color-ink-600: #4f473d;
+  --color-ink-700: #3a332c;
+  --color-ink-800: #26211c;
+  --color-ink-900: #171310;
+
+  --color-paper: #fdfbf8;
+  --color-surface: #ffffff;
+  --color-border: #e7e1d8;
+
+  --color-success-500: #2f8f5b;
+  --color-success-100: #e2f3e9;
+  --color-warning-500: #c98a1f;
+  --color-warning-100: #faecd4;
+  --color-danger-500: #c23b3b;
+  --color-danger-100: #f9e3e3;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink-900);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+
+  --color-accent-50: var(--color-accent-50);
+  --color-accent-100: var(--color-accent-100);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-700: var(--color-accent-700);
+  --color-accent-800: var(--color-accent-800);
+  --color-accent-900: var(--color-accent-900);
+
+  --color-ink-50: var(--color-ink-50);
+  --color-ink-100: var(--color-ink-100);
+  --color-ink-200: var(--color-ink-200);
+  --color-ink-300: var(--color-ink-300);
+  --color-ink-400: var(--color-ink-400);
+  --color-ink-500: var(--color-ink-500);
+  --color-ink-600: var(--color-ink-600);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-800: var(--color-ink-800);
+  --color-ink-900: var(--color-ink-900);
+
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+
+  --color-success-500: var(--color-success-500);
+  --color-success-100: var(--color-success-100);
+  --color-warning-500: var(--color-warning-500);
+  --color-warning-100: var(--color-warning-100);
+  --color-danger-500: var(--color-danger-500);
+  --color-danger-100: var(--color-danger-100);
+
+  --shadow-card: 0 1px 2px 0 rgb(23 19 16 / 0.04), 0 2px 8px -2px rgb(23 19 16 / 0.08);
+  --shadow-card-hover: 0 4px 12px -2px rgb(23 19 16 / 0.10), 0 8px 24px -4px rgb(23 19 16 / 0.10);
+  --shadow-float: 0 12px 32px -8px rgb(23 19 16 / 0.18);
+
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transition-base {
+    transition: all 150ms ease;
+  }
 }

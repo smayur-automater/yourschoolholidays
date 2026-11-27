@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev data store (see src/lib/server/jsonStore.ts) — never the
+# production datastore, just a stand-in until Supabase is connected
+/.data
+
+# locally-uploaded activity images (dev-only stand-in for Supabase Storage)
+/public/uploads/*
+!/public/uploads/.gitkeep
+/.scratch
